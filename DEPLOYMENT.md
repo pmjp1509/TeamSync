@@ -10,7 +10,7 @@
 ## 2) Backend on Render
 - Create a new Web Service from the backend folder.
 - Use:
-  - Build Command: `npm install && npm run build`
+  - Build Command: `npm install --include=dev && npm run build`
   - Start Command: `npm run start`
 - Add the same environment variables from backend/.env.example.
 - Important values:
