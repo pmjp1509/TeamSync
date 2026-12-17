@@ -94,7 +94,7 @@ CODE0-LOG.md         Code0 usage evidence template
 
 ## Requirements
 
-- Node.js 20 or newer (an active LTS release is recommended)
+- Node.js 22 LTS or newer
 - npm
 - MongoDB Atlas or a local MongoDB instance
 - Git
@@ -237,6 +237,7 @@ For each activity, record the actual prompt, what Code0 suggested, what you acce
 - Work-item lifecycle uses the inherited task statuses. A dedicated incident postmortem and audit/activity timeline have not been added.
 - Google OAuth requires valid provider credentials and callback URLs. Email/password authentication can be used without Google OAuth.
 - A live demo requires a separately configured backend, frontend and MongoDB deployment. Add public demo URLs only after verifying they work.
+- The inherited dependency lockfiles reported npm audit findings during CI installation. Review `npm audit` in each app before production use; avoid applying `npm audit fix --force` without checking for breaking changes.
 
 ## Security
 
