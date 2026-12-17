@@ -1,4 +1,9 @@
-import { TaskPriorityEnum, TaskStatusEnum } from "@/constant";
+import {
+  TaskEnvironmentEnum,
+  TaskPriorityEnum,
+  TaskStatusEnum,
+  TaskWorkTypeEnum,
+} from "@/constant";
 import { transformOptions } from "@/lib/helper";
 import {
   ArrowDown,
@@ -35,3 +40,6 @@ export const priorities = transformOptions(
   Object.values(TaskPriorityEnum),
   priorityIcons
 );
+
+export const environments = transformOptions(Object.values(TaskEnvironmentEnum));
+export const workTypes = transformOptions(Object.values(TaskWorkTypeEnum));
