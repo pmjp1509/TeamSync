@@ -2,6 +2,8 @@ import {
   PermissionType,
   TaskPriorityEnumType,
   TaskStatusEnumType,
+  TaskEnvironmentEnumType,
+  TaskWorkTypeEnumType,
 } from "@/constant";
 
 export type loginType = { email: string; password: string };
@@ -221,6 +223,8 @@ export type CreateTaskPayloadType = {
     description: string;
     priority: TaskPriorityEnumType;
     status: TaskStatusEnumType;
+    environment: TaskEnvironmentEnumType;
+    workType: TaskWorkTypeEnumType;
     assignedTo: string;
     dueDate: string;
   };
@@ -237,6 +241,8 @@ export type EditTaskPayloadType = {
     description: string;
     priority: TaskPriorityEnumType;
     status: TaskStatusEnumType;
+    environment: TaskEnvironmentEnumType;
+    workType: TaskWorkTypeEnumType;
     assignedTo: string;
     dueDate: string;
   }>;
@@ -254,6 +260,8 @@ export type TaskType = {
   };
   priority: TaskPriorityEnumType;
   status: TaskStatusEnumType;
+  environment: TaskEnvironmentEnumType;
+  workType: TaskWorkTypeEnumType;
   assignedTo: {
     _id: string;
     name: string;
@@ -274,6 +282,8 @@ export type AllTaskPayloadType = {
   status?: TaskStatusEnumType | null;
   assignedTo?: string | null;
   dueDate?: string | null;
+  environment?: string | null;
+  workType?: string | null;
   pageNumber?: number | null;
   pageSize?: number | null;
 };

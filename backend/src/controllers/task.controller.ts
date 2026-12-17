@@ -90,6 +90,12 @@ export const getAllTasksController = asyncHandler(
         : undefined,
       keyword: req.query.keyword as string | undefined,
       dueDate: req.query.dueDate as string | undefined,
+      environment: req.query.environment
+        ? (req.query.environment as string).split(",")
+        : undefined,
+      workType: req.query.workType
+        ? (req.query.workType as string).split(",")
+        : undefined,
     };
 
     const pagination = {

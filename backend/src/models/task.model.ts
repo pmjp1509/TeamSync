@@ -4,6 +4,10 @@ import {
   TaskPriorityEnumType,
   TaskStatusEnum,
   TaskStatusEnumType,
+  TaskEnvironmentEnum,
+  TaskEnvironmentEnumType,
+  TaskWorkTypeEnum,
+  TaskWorkTypeEnumType,
 } from "../enums/task.enum";
 import { generateTaskCode } from "../utils/uuid";
 
@@ -15,6 +19,8 @@ export interface TaskDocument extends Document {
   workspace: mongoose.Types.ObjectId;
   status: TaskStatusEnumType;
   priority: TaskPriorityEnumType;
+  environment: TaskEnvironmentEnumType;
+  workType: TaskWorkTypeEnumType;
   assignedTo: mongoose.Types.ObjectId | null;
   createdBy: mongoose.Types.ObjectId;
   dueDate: Date | null;
@@ -58,6 +64,16 @@ const taskSchema = new Schema<TaskDocument>(
       type: String,
       enum: Object.values(TaskPriorityEnum),
       default: TaskPriorityEnum.MEDIUM,
+    },
+    environment: {
+      type: String,
+      enum: Object.values(TaskEnvironmentEnum),
+      default: TaskEnvironmentEnum.DEVELOPMENT,
+    },
+    workType: {
+      type: String,
+      enum: Object.values(TaskWorkTypeEnum),
+      default: TaskWorkTypeEnum.INCIDENT,
     },
     assignedTo: {
       type: Schema.Types.ObjectId,

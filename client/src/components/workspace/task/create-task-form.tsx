@@ -34,7 +34,12 @@ import {
   transformOptions,
 } from "@/lib/helper";
 import useWorkspaceId from "@/hooks/use-workspace-id";
-import { TaskPriorityEnum, TaskStatusEnum } from "@/constant";
+import {
+  TaskEnvironmentEnum,
+  TaskPriorityEnum,
+  TaskStatusEnum,
+  TaskWorkTypeEnum,
+} from "@/constant";
 import useGetProjectsInWorkspaceQuery from "@/hooks/api/use-get-projects";
 import useGetWorkspaceMembers from "@/hooks/api/use-get-workspace-members";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -104,7 +109,7 @@ export default function CreateTaskForm(props: {
     }),
     description: z.string().trim(),
     projectId: z.string().trim().min(1, {
-      message: "Project is required",
+      message: "Affected service is required",
     }),
     status: z.enum(
       Object.values(TaskStatusEnum) as [keyof typeof TaskStatusEnum],
@@ -118,6 +123,8 @@ export default function CreateTaskForm(props: {
         required_error: "Priority is required",
       }
     ),
+    environment: z.enum(Object.values(TaskEnvironmentEnum) as [keyof typeof TaskEnvironmentEnum]),
+    workType: z.enum(Object.values(TaskWorkTypeEnum) as [keyof typeof TaskWorkTypeEnum]),
     assignedTo: z.string().trim().min(1, {
       message: "AssignedTo is required",
     }),
@@ -132,14 +139,18 @@ export default function CreateTaskForm(props: {
       title: "",
       description: "",
       projectId: projectId ? projectId : "",
+      environment: "DEVELOPMENT",
+      workType: "INCIDENT",
     },
   });
 
   const taskStatusList = Object.values(TaskStatusEnum);
-  const taskPriorityList = Object.values(TaskPriorityEnum); // ["LOW", "MEDIUM", "HIGH", "URGENT"]
+  const taskPriorityList = Object.values(TaskPriorityEnum);
 
   const statusOptions = transformOptions(taskStatusList);
   const priorityOptions = transformOptions(taskPriorityList);
+  const environmentOptions = transformOptions(Object.values(TaskEnvironmentEnum));
+  const workTypeOptions = transformOptions(Object.values(TaskWorkTypeEnum));
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (isPending) return;
@@ -164,7 +175,7 @@ export default function CreateTaskForm(props: {
 
         toast({
           title: "Success",
-          description: "Task created successfully",
+          description: "Work item created successfully",
           variant: "success",
         });
         onClose();
@@ -187,10 +198,10 @@ export default function CreateTaskForm(props: {
             className="text-xl tracking-[-0.16px] dark:text-[#fcfdffef] font-semibold mb-1
            text-center sm:text-left"
           >
-            Create Task
+            Create Work Item
           </h1>
           <p className="text-muted-foreground text-sm leading-tight">
-            Organize and manage tasks, resources, and team collaboration
+            Record an incident, deployment, maintenance activity or service change.
           </p>
         </div>
         <Form {...form}>
@@ -202,11 +213,11 @@ export default function CreateTaskForm(props: {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                      Task title
+                      Work item title
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Website Redesign"
+                        placeholder="Production API latency spike"
                         className="!h-[48px]"
                         {...field}
                       />
@@ -225,7 +236,7 @@ export default function CreateTaskForm(props: {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                      Task description
+                      Impact and investigation notes
                       <span className="text-xs font-extralight ml-2">
                         Optional
                       </span>
@@ -248,14 +259,14 @@ export default function CreateTaskForm(props: {
                   name="projectId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Project</FormLabel>
+                      <FormLabel>Affected Service</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a project" />
+                            <SelectValue placeholder="Select an affected service" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -378,6 +389,29 @@ export default function CreateTaskForm(props: {
                   </FormItem>
                 )}
               />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField control={form.control} name="workType" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Work Type</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select work type" /></SelectTrigger></FormControl>
+                    <SelectContent>{workTypeOptions.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="environment" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Environment</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select environment" /></SelectTrigger></FormControl>
+                    <SelectContent>{environmentOptions.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )} />
             </div>
 
             {/* {Status} */}

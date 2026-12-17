@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import { DataTableFacetedFilter } from "./table/table-faceted-filter";
-import { priorities, statuses } from "./table/data";
+import { environments, priorities, statuses, workTypes } from "./table/data";
 import useTaskTableFilter from "@/hooks/use-task-table-filter";
 import { useQuery } from "@tanstack/react-query";
 import useWorkspaceId from "@/hooks/use-workspace-id";
@@ -53,6 +53,8 @@ const TaskTable = () => {
         keyword: filters.keyword,
         priority: filters.priority,
         status: filters.status,
+        environment: filters.environment,
+        workType: filters.workType,
         projectId: projectId || filters.projectId,
         assignedTo: filters.assigneeId,
         pageNumber,
@@ -188,6 +190,13 @@ const DataTableFilterToolbar: FC<DataTableFilterToolbarProps> = ({
         onFilterChange={(values) => handleFilterChange("priority", values)}
       />
 
+      <DataTableFacetedFilter title="Environment" multiSelect options={environments}
+        disabled={isLoading} selectedValues={filters.environment?.split(",") || []}
+        onFilterChange={(values) => handleFilterChange("environment", values)} />
+      <DataTableFacetedFilter title="Work Type" multiSelect options={workTypes}
+        disabled={isLoading} selectedValues={filters.workType?.split(",") || []}
+        onFilterChange={(values) => handleFilterChange("workType", values)} />
+
       {/* Assigned To filter */}
       <DataTableFacetedFilter
         title="Assigned To"
@@ -200,7 +209,7 @@ const DataTableFilterToolbar: FC<DataTableFilterToolbarProps> = ({
 
       {!projectId && (
         <DataTableFacetedFilter
-          title="Projects"
+          title="Services"
           multiSelect={false}
           options={projectOptions}
           disabled={isLoading}
@@ -221,6 +230,8 @@ const DataTableFilterToolbar: FC<DataTableFilterToolbarProps> = ({
               keyword: null,
               status: null,
               priority: null,
+              environment: null,
+              workType: null,
               projectId: null,
               assigneeId: null,
             })

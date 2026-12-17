@@ -20,7 +20,7 @@ const Header = () => {
   const getPageLabel = (pathname: string) => {
     if (pathname.includes("/project/")) return "Project";
     if (pathname.includes("/settings")) return "Settings";
-    if (pathname.includes("/tasks")) return "Tasks";
+    if (pathname.includes("/tasks")) return "Work Items";
     if (pathname.includes("/members")) return "Members";
     return null; // Default label
   };

@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { TaskPriorityEnum, TaskStatusEnum } from "../enums/task.enum";
+import {
+  TaskEnvironmentEnum,
+  TaskPriorityEnum,
+  TaskStatusEnum,
+  TaskWorkTypeEnum,
+} from "../enums/task.enum";
 
 export const titleSchema = z.string().trim().min(1).max(255);
 export const descriptionSchema = z.string().trim().optional();
@@ -13,6 +18,14 @@ export const prioritySchema = z.enum(
 export const statusSchema = z.enum(
   Object.values(TaskStatusEnum) as [string, ...string[]]
 );
+
+export const environmentSchema = z.enum(
+  Object.values(TaskEnvironmentEnum) as [string, ...string[]]
+).default(TaskEnvironmentEnum.DEVELOPMENT);
+
+export const workTypeSchema = z.enum(
+  Object.values(TaskWorkTypeEnum) as [string, ...string[]]
+).default(TaskWorkTypeEnum.INCIDENT);
 
 export const dueDateSchema = z
   .string()
@@ -34,6 +47,8 @@ export const createTaskSchema = z.object({
   description: descriptionSchema,
   priority: prioritySchema,
   status: statusSchema,
+  environment: environmentSchema,
+  workType: workTypeSchema,
   assignedTo: assignedToSchema,
   dueDate: dueDateSchema,
 });
@@ -43,6 +58,8 @@ export const updateTaskSchema = z.object({
   description: descriptionSchema,
   priority: prioritySchema,
   status: statusSchema,
+  environment: environmentSchema,
+  workType: workTypeSchema,
   assignedTo: assignedToSchema,
   dueDate: dueDateSchema,
 });

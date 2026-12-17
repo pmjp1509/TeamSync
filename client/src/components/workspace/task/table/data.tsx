@@ -23,6 +23,7 @@ const priorityIcons = {
   [TaskPriorityEnum.LOW]: ArrowDown,
   [TaskPriorityEnum.MEDIUM]: ArrowRight,
   [TaskPriorityEnum.HIGH]: ArrowUp,
+  [TaskPriorityEnum.CRITICAL]: ArrowUp,
 };
 
 export const statuses = transformOptions(

@@ -1,4 +1,9 @@
-import { TaskPriorityEnum, TaskStatusEnum } from "../enums/task.enum";
+import {
+  TaskEnvironmentEnum,
+  TaskPriorityEnum,
+  TaskStatusEnum,
+  TaskWorkTypeEnum,
+} from "../enums/task.enum";
 import MemberModel from "../models/member.model";
 import ProjectModel from "../models/project.model";
 import TaskModel from "../models/task.model";
@@ -15,9 +20,11 @@ export const createTaskService = async (
     status: string;
     assignedTo?: string | null;
     dueDate?: string;
+    environment?: string;
+    workType?: string;
   }
 ) => {
-  const { title, description, priority, status, assignedTo, dueDate } = body;
+  const { title, description, priority, status, assignedTo, dueDate, environment, workType } = body;
 
   const project = await ProjectModel.findById(projectId);
 
@@ -33,7 +40,7 @@ export const createTaskService = async (
     });
 
     if (!isAssignedUserMember) {
-      throw new Error("Assigned user is not a member of this workspace.");
+      throw new BadRequestException("Assigned user is not a member of this workspace.");
     }
   }
   const task = new TaskModel({
@@ -41,6 +48,8 @@ export const createTaskService = async (
     description,
     priority: priority || TaskPriorityEnum.MEDIUM,
     status: status || TaskStatusEnum.TODO,
+    environment: environment || TaskEnvironmentEnum.DEVELOPMENT,
+    workType: workType || TaskWorkTypeEnum.INCIDENT,
     assignedTo,
     createdBy: userId,
     workspace: workspaceId,
@@ -64,6 +73,8 @@ export const updateTaskService = async (
     status: string;
     assignedTo?: string | null;
     dueDate?: string;
+    environment?: string;
+    workType?: string;
   }
 ) => {
   const project = await ProjectModel.findById(projectId);
@@ -106,6 +117,8 @@ export const getAllTasksService = async (
     assignedTo?: string[];
     keyword?: string;
     dueDate?: string;
+    environment?: string[];
+    workType?: string[];
   },
   pagination: {
     pageSize: number;
@@ -130,6 +143,14 @@ export const getAllTasksService = async (
 
   if (filters.assignedTo && filters.assignedTo?.length > 0) {
     query.assignedTo = { $in: filters.assignedTo };
+  }
+
+  if (filters.environment?.length) {
+    query.environment = { $in: filters.environment };
+  }
+
+  if (filters.workType?.length) {
+    query.workType = { $in: filters.workType };
   }
 
   if (filters.keyword && filters.keyword !== undefined) {

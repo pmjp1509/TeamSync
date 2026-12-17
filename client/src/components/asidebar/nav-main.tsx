@@ -43,7 +43,7 @@ export function NavMain() {
       icon: LayoutDashboard,
     },
     {
-      title: "Tasks",
+      title: "Work Items",
       url: `/workspace/${workspaceId}/tasks`,
       icon: CheckCircle,
     },

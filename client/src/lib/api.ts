@@ -227,6 +227,8 @@ export const getAllTasksQueryFn = async ({
   priority,
   status,
   dueDate,
+  environment,
+  workType,
   pageNumber,
   pageSize,
 }: AllTaskPayloadType): Promise<AllTaskResponseType> => {
@@ -239,6 +241,8 @@ export const getAllTasksQueryFn = async ({
   if (priority) queryParams.append("priority", priority);
   if (status) queryParams.append("status", status);
   if (dueDate) queryParams.append("dueDate", dueDate);
+  if (environment) queryParams.append("environment", environment);
+  if (workType) queryParams.append("workType", workType);
   if (pageNumber) queryParams.append("pageNumber", pageNumber?.toString());
   if (pageSize) queryParams.append("pageSize", pageSize?.toString());
 

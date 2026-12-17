@@ -28,7 +28,12 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "../../ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import useWorkspaceId from "@/hooks/use-workspace-id";
-import { TaskPriorityEnum, TaskStatusEnum } from "@/constant";
+import {
+  TaskEnvironmentEnum,
+  TaskPriorityEnum,
+  TaskStatusEnum,
+  TaskWorkTypeEnum,
+} from "@/constant";
 import useGetWorkspaceMembers from "@/hooks/api/use-get-workspace-members";
 import { editTaskMutationFn } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -62,12 +67,22 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
     label: priority.charAt(0) + priority.slice(1).toLowerCase(),
     value: priority,
   }));
+  const environmentOptions = Object.values(TaskEnvironmentEnum).map((value) => ({
+    label: value.charAt(0) + value.slice(1).toLowerCase(),
+    value,
+  }));
+  const workTypeOptions = Object.values(TaskWorkTypeEnum).map((value) => ({
+    label: value.charAt(0) + value.slice(1).toLowerCase(),
+    value,
+  }));
 
   const formSchema = z.object({
     title: z.string().trim().min(1, { message: "Title is required" }),
     description: z.string().trim(),
     status: z.enum(Object.values(TaskStatusEnum) as [keyof typeof TaskStatusEnum]),
     priority: z.enum(Object.values(TaskPriorityEnum) as [keyof typeof TaskPriorityEnum]),
+    environment: z.enum(Object.values(TaskEnvironmentEnum) as [keyof typeof TaskEnvironmentEnum]),
+    workType: z.enum(Object.values(TaskWorkTypeEnum) as [keyof typeof TaskWorkTypeEnum]),
     assignedTo: z.string().trim().min(1, { message: "AssignedTo is required" }),
     dueDate: z.date({ required_error: "A due date is required." }),
   });
@@ -79,6 +94,8 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
       description: task?.description ?? "",
       status: task?.status ?? "TODO",
       priority: task?.priority ?? "MEDIUM",
+      environment: task?.environment ?? "DEVELOPMENT",
+      workType: task?.workType ?? "INCIDENT",
       assignedTo: task.assignedTo?._id ?? "",
       dueDate: task?.dueDate ? new Date(task.dueDate) : new Date(),
     },
@@ -102,7 +119,7 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
         queryClient.invalidateQueries({ queryKey: ["all-tasks", workspaceId] });
         toast({
           title: "Success",
-          description: "Task updated successfully",
+          description: "Work item updated successfully",
           variant: "success",
         });
         onClose();
@@ -121,14 +138,14 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
     <div className="w-full h-auto max-w-full">
       <div className="h-full">
         <div className="mb-5 pb-2 border-b">
-          <h1 className="text-xl font-semibold text-center sm:text-left">Edit Task</h1>
+          <h1 className="text-xl font-semibold text-center sm:text-left">Edit Work Item</h1>
         </div>
         <Form {...form}>
           <form className="space-y-3" onSubmit={form.handleSubmit(onSubmit)}>
             {/* Title */}
             <FormField control={form.control} name="title" render={({ field }) => (
               <FormItem>
-                <FormLabel>Task Title</FormLabel>
+                <FormLabel>Work Item Title</FormLabel>
                 <FormControl><Input {...field} placeholder="Task title" /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -137,7 +154,7 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
             {/* Description */}
             <FormField control={form.control} name="description" render={({ field }) => (
               <FormItem>
-                <FormLabel>Task Description</FormLabel>
+                <FormLabel>Impact and Investigation Notes</FormLabel>
                 <FormControl><Textarea {...field} rows={2} placeholder="Description" /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -181,6 +198,25 @@ export default function EditTaskForm({ task, onClose }: { task: TaskType; onClos
                 <FormMessage />
               </FormItem>
             )} />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField control={form.control} name="workType" render={({ field }) => (
+                <FormItem><FormLabel>Work Type</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select work type" /></SelectTrigger></FormControl>
+                    <SelectContent>{workTypeOptions.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                  </Select><FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="environment" render={({ field }) => (
+                <FormItem><FormLabel>Environment</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select environment" /></SelectTrigger></FormControl>
+                    <SelectContent>{environmentOptions.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                  </Select><FormMessage />
+                </FormItem>
+              )} />
+            </div>
 
             {/* Status */}
             <FormField control={form.control} name="status" render={({ field }) => (

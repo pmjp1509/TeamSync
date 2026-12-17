@@ -35,7 +35,7 @@ export default function CreateProjectForm({
   const queryClient = useQueryClient();
   const workspaceId = useWorkspaceId();
 
-  const [emoji, setEmoji] = useState("📊");
+  const [emoji, setEmoji] = useState("☁️");
 
   const { mutate, isPending } = useMutation({
     mutationFn: createProjectMutationFn,
@@ -43,7 +43,7 @@ export default function CreateProjectForm({
 
   const formSchema = z.object({
     name: z.string().trim().min(1, {
-      message: "Project title is required",
+      message: "Service name is required",
     }),
     description: z.string().trim(),
   });
@@ -78,7 +78,7 @@ export default function CreateProjectForm({
 
         toast({
           title: "Success",
-          description: "Project created successfully",
+          description: "Service registered successfully",
           variant: "success",
         });
 
@@ -103,7 +103,7 @@ export default function CreateProjectForm({
             className="text-xl tracking-[-0.16px] dark:text-[#fcfdffef] font-semibold mb-1
            text-center sm:text-left"
           >
-            Create Project
+            Register Service
           </h1>
           <p className="text-muted-foreground text-sm leading-tight">
             Organize and manage tasks, resources, and team collaboration
@@ -136,11 +136,11 @@ export default function CreateProjectForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                      Project title
+                      Service name
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Website Redesign"
+                        placeholder="Production API"
                         className="!h-[48px]"
                         {...field}
                       />
@@ -157,7 +157,7 @@ export default function CreateProjectForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                      Project description
+                      Service description
                       <span className="text-xs font-extralight ml-2">
                         Optional
                       </span>
@@ -165,7 +165,7 @@ export default function CreateProjectForm({
                     <FormControl>
                       <Textarea
                         rows={4}
-                        placeholder="Projects description"
+                        placeholder="Describe the service, owning team and critical dependencies"
                         {...field}
                       />
                     </FormControl>
@@ -181,7 +181,7 @@ export default function CreateProjectForm({
               type="submit"
             >
               {isPending && <Loader className="animate-spin" />}
-              Create
+              Register Service
             </Button>
           </form>
         </Form>

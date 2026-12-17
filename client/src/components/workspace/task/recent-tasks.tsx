@@ -45,7 +45,7 @@ const RecentTasks = () => {
          text-sm text-muted-foreground
           text-center py-5"
         >
-          No Task created yet
+          No operational work has been reported yet
         </div>
       )}
 
@@ -68,7 +68,10 @@ const RecentTasks = () => {
                   {task.title}
                 </p>
                 <span className="text-sm text-gray-500">
-                  Due: {task.dueDate ? format(task.dueDate, "PPP") : null}
+                  Due: {task.dueDate ? format(task.dueDate, "PPP") : "No due date"}
+                </span>
+                <span className="text-xs uppercase tracking-wide text-gray-400">
+                  {(task.workType || "INCIDENT").replace("_", " ")} · {(task.environment || "DEVELOPMENT").toLowerCase()}
                 </span>
               </div>
 

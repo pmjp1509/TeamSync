@@ -91,6 +91,20 @@ export const getColumns = (projectId?: string): ColumnDef<TaskType>[] => {
           },
         ]),
     {
+      accessorKey: "workType",
+      header: ({ column }) => <DataTableColumnHeader column={column} title="Work Type" />,
+      cell: ({ row }) => <Badge variant="outline" className="capitalize">
+        {(row.original.workType || "INCIDENT").toLowerCase().replace("_", " ")}
+      </Badge>,
+    },
+    {
+      accessorKey: "environment",
+      header: ({ column }) => <DataTableColumnHeader column={column} title="Environment" />,
+      cell: ({ row }) => <Badge variant="outline" className="capitalize">
+        {(row.original.environment || "DEVELOPMENT").toLowerCase()}
+      </Badge>,
+    },
+    {
       accessorKey: "assignedTo",
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Assigned To" />

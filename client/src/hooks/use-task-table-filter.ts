@@ -14,6 +14,8 @@ const useTaskTableFilter = () => {
     priority: parseAsStringEnum<TaskPriorityEnumType>(
       Object.values(TaskPriorityEnum)
     ),
+    environment: parseAsString,
+    workType: parseAsString,
     keyword: parseAsString,
     projectId: parseAsString,
     assigneeId: parseAsString,
